@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Propuesta de Splash Labs para AZZAR: mensajes de Instagram y WhatsApp respondidos a tiempo con ManyChat.">
+<meta name="theme-color" content="#3A170B">
+<title>AZZAR × Splash Labs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cafe:#2B1109;--oxido:#6B2A13;--oxido-2:#8F3F1F;--arena:#BFA582;--lino:#F4EBDD;--lino-2:#E9DCC8;--tinta:#2B1109;--tinta-2:#6A5041;--claro-2:#D9C3AC;
+--d:Marcellus,Georgia,serif;--t:'Hanken Grotesk',system-ui,sans-serif;--pad:clamp(20px,5vw,72px);--sec:clamp(76px,10vw,144px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--lino);color:var(--tinta);font:400 17px/1.6 var(--t);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.w{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+section{padding:var(--sec) 0}
+h1,h2,h3{font-family:var(--d);font-weight:400;text-wrap:balance}
+h1{font-size:clamp(42px,5.4vw,82px);line-height:1.08;letter-spacing:-.01em}
+h2{font-size:clamp(34px,4.6vw,64px);line-height:1.12;letter-spacing:-.005em;max-width:17ch}
+h3{font-size:clamp(22px,2vw,28px);line-height:1.25}
+p{max-width:60ch;text-wrap:pretty}
+.lead{font-size:clamp(18px,1.5vw,21px);line-height:1.55}
+.s2{color:var(--tinta-2)}
+.osc{background:var(--cafe);color:var(--lino)}.osc .s2{color:var(--claro-2)}
+.cab{display:grid;grid-template-columns:1.25fr 1fr;gap:28px 64px;align-items:end;margin-bottom:clamp(40px,5vw,72px)}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:12px 26px;background:var(--lino);color:var(--tinta);text-decoration:none;font-weight:600;font-size:16px;transition:background .2s}
+.btn:hover{background:#fff}
+.lnk{display:inline-flex;align-items:center;min-height:50px;font-weight:500;text-underline-offset:5px}
+
+/* Portada partida en dos, como la de su página */
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:100svh;padding:0}
+.hero>div{display:flex;flex-direction:column;padding:28px var(--pad) 48px}
+.izq{color:var(--lino);background:radial-gradient(120% 60% at 110% 8%,#1c0904 0,transparent 60%),radial-gradient(90% 50% at -10% 62%,#a04b26 0,transparent 62%),linear-gradient(155deg,#47190b,#7d3418 52%,#33120a)}
+.der{background:radial-gradient(90% 50% at 100% 0,#d8c4a4 0,transparent 65%),radial-gradient(80% 60% at 0 100%,#a48961 0,transparent 65%),linear-gradient(200deg,#c9b18d,#b39974);color:var(--cafe)}
+.marca{font-size:15px;font-weight:500}
+.izq .cen{margin:auto 0;padding:56px 0 24px}
+.izq .lead{margin:26px 0 34px;max-width:44ch;color:#F0DFCB}
+.acc{display:flex;flex-wrap:wrap;gap:10px 28px}
+.der .marca{text-align:right}
+.mini{margin:auto;width:100%;max-width:400px;padding:40px 0}
+.hora{text-align:center;font-size:14px;font-weight:500;margin-bottom:18px}
+.b{padding:13px 17px;border-radius:20px;max-width:86%;width:fit-content;font-size:16px;line-height:1.45;margin-bottom:8px}
+.b.c{background:var(--cafe);color:var(--lino);margin-left:auto;border-bottom-right-radius:5px}
+.b.a{background:#FFFBF4;color:var(--cafe);border-bottom-left-radius:5px}
+.pie{font-size:14px;font-weight:500;margin:4px 0 14px 4px}
+.mini .b,.mini .pie{animation:sube .6s both cubic-bezier(.2,.7,.2,1)}
+.mini .n2{animation-delay:.9s}.mini .n3{animation-delay:1.5s}.mini .n4{animation-delay:2s}
+@keyframes sube{from{opacity:0;transform:translateY(12px)}}
+
+/* Antes y después */
+.dos{display:grid;grid-template-columns:1fr 1fr}
+.dos>div{padding:clamp(26px,3.4vw,48px)}
+.dos .hoy{background:var(--lino-2)}.dos .con{background:var(--oxido);color:var(--lino)}
+.dos h3{margin-bottom:26px}
+.dos ol{list-style:none}
+.dos li{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:15px 0;border-top:1px solid rgba(43,17,9,.18)}
+.dos .con li{border-color:rgba(244,235,221,.25)}
+.dos time{font-weight:600;font-variant-numeric:tabular-nums}
+.nota{margin-top:26px;font-size:15.5px}
+
+/* Demostración */
+.demo{display:grid;grid-template-columns:1fr minmax(320px,400px);gap:48px clamp(40px,8vw,120px);align-items:center}
+.ops{margin-top:36px}
+.ops button{display:block;width:100%;padding:20px 0;border-top:1px solid rgba(244,235,221,.2);color:var(--claro-2);transition:color .2s}
+.ops button:last-child{border-bottom:1px solid rgba(244,235,221,.2)}
+.ops b{display:block;font:400 clamp(21px,2vw,27px)/1.25 var(--d)}
+.ops span{display:none;margin-top:8px;max-width:48ch;font-size:16px}
+.ops button:hover,.ops [aria-pressed=true]{color:var(--lino)}
+.ops [aria-pressed=true] span{display:block}
+.tel{background:var(--lino);color:var(--cafe);border-radius:34px;height:620px;display:flex;flex-direction:column;overflow:hidden}
+.tel header{padding:18px 22px;border-bottom:1px solid #DECDB5;display:flex;justify-content:space-between;align-items:baseline}
+.tel header b{font:400 19px var(--d);letter-spacing:.06em}.tel header small{font-size:14px;color:var(--tinta-2)}
+.chat{flex:1;padding:18px 16px;overflow-y:auto;display:flex;flex-direction:column;scrollbar-width:none}
+.chat>*{flex:none;animation:sube .35s both}
+.chat .ev{align-self:center;text-align:center;font-size:14px;color:var(--tinta-2);margin:6px 0 14px;max-width:30ch}
+.chat .ops2{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 12px}
+.chat .ops2 i{font-style:normal;font-size:15px;font-weight:500;padding:8px 14px;border:1px solid var(--oxido-2);border-radius:99px;color:var(--oxido)}
+.chat .ops2 i.x{background:var(--oxido);color:var(--lino)}
+.chat .b.h{background:var(--arena)}
+.chat .esc{opacity:.55;letter-spacing:3px}
+.tel footer{padding:12px 18px;border-top:1px solid #DECDB5;font-size:14px;color:var(--tinta-2);text-align:center}
+
+/* Beneficios */
+.ben{display:grid;grid-template-columns:repeat(2,1fr);gap:0 64px}
+.ben div{padding:28px 0;border-top:1px solid rgba(43,17,9,.22)}
+.ben p{margin-top:10px;color:var(--tinta-2)}
+
+/* Reparto */
+.rep{background:var(--arena)}
+.rep .g{display:grid;grid-template-columns:1fr 1fr;gap:40px 64px}
+.rep ul{list-style:none;margin-top:18px}.rep li{padding:13px 0;border-top:1px solid rgba(43,17,9,.3)}
+.rep .s2{color:#4B2C1D}
+
+.aviso{margin-top:clamp(40px,5vw,64px);padding:clamp(26px,3.4vw,48px);background:var(--oxido);color:var(--lino);display:grid;grid-template-columns:1fr 1.25fr;gap:16px 64px;align-items:start}
+
+/* Pasos */
+.pas{list-style:none;counter-reset:p;display:grid;grid-template-columns:repeat(4,1fr);gap:36px}
+.pas li{counter-increment:p}.pas li::before{content:counter(p);font:400 54px/1 var(--d);color:var(--oxido-2);display:block;margin-bottom:16px}
+.pas p{margin-top:8px;color:var(--tinta-2);font-size:16px}
+.saber{margin-top:64px;display:grid;grid-template-columns:repeat(3,1fr);gap:36px;padding-top:32px;border-top:1px solid rgba(43,17,9,.22)}
+.saber b{display:block;margin-bottom:4px}.saber p{font-size:16px;color:var(--tinta-2)}
+
+/* Contenido */
+.obra{position:relative;display:block;width:100%;aspect-ratio:9/16;overflow:hidden;background:#1a0a05}
+.obra video{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.obra:hover video{transform:scale(1.03)}
+.rot{position:absolute;inset:auto 0 0;padding:60px 16px 14px;background:linear-gradient(transparent,rgba(20,7,3,.86));color:#fff}
+.rot b{display:block;font-weight:600;line-height:1.25}.rot small{font-size:14px;color:#EBDCCB}
+.bloque{margin-top:clamp(56px,7vw,96px)}
+.bloque>header{margin-bottom:28px}.bloque>header p{margin-top:10px}
+.sp{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.sp p{margin-top:16px;font-size:16px;color:var(--claro-2)}.sp .az{color:var(--lino);margin-top:10px}.sp .az b{display:block}
+.cc{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+
+.web{display:grid;grid-template-columns:1fr 1fr;gap:40px 72px;align-items:start}
+.web ul{list-style:none}.web li{padding:20px 0;border-top:1px solid rgba(43,17,9,.22)}.web li p{color:var(--tinta-2)}
+.fin{background:linear-gradient(90deg,var(--oxido) 50%,var(--arena) 50%);padding:0}
+.fin .g{display:grid;grid-template-columns:1fr 1fr}
+.fin .g>div{padding:clamp(64px,8vw,112px) var(--pad)}
+.fin .u{color:var(--lino)}.fin .btn{margin-top:32px}
+.fin ol{padding-left:22px}.fin li{padding:8px 0 8px 6px}.fin h3{margin-bottom:16px}
+
+.visor{position:fixed;inset:0;background:rgba(20,7,3,.95);display:none;place-items:center;z-index:9;color:var(--lino)}
+.visor.si{display:grid}.visor video{max-height:84svh;max-width:94vw;aspect-ratio:9/16;background:#000}
+.visor p{margin-top:12px;text-align:center}.visor button{position:absolute;top:14px;right:14px;min-height:48px;padding:0 20px;background:var(--lino);color:var(--cafe);font-weight:600}
+
+@media(max-width:860px){
+ .hero,.cab,.dos,.demo,.ben,.rep .g,.aviso,.saber,.web,.fin .g{grid-template-columns:1fr}
+ .hero{min-height:0}.izq .cen{padding:72px 0 20px}.der .marca{display:none}.mini{padding:20px 0 8px}
+ .cab{margin-bottom:36px}.pas{grid-template-columns:1fr 1fr}
+ .fin{background:var(--arena)}.fin .u{background:var(--oxido)}.saber{gap:22px}
+ .sp{grid-template-columns:1fr;gap:44px}.sp .obra{aspect-ratio:4/5}
+ .cc{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--pad)*-1);padding:0 var(--pad) 8px;scrollbar-width:none}.cc .obra{flex:0 0 64%;scroll-snap-align:center}
+ .tel{height:570px}
+}
+@media(max-width:480px){.pas{grid-template-columns:1fr;gap:28px}.pas li{display:grid;grid-template-columns:52px 1fr}.pas li p,.pas li h3{grid-column:2}.pas li::before{grid-row:1/3;font-size:44px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<div class="hero">
+ <div class="izq">
+  <div class="marca">AZZAR × Splash Labs</div>
+  <div class="cen">
+   <h1>Cada mensaje también es una ocasión.</h1>
+   <p class="lead">Configuramos ManyChat para que cada clienta que escribe a AZZAR reciba una buena respuesta en segundos, a cualquier hora. Y cuando hace falta una persona, entra su equipo.</p>
+   <div class="acc"><a class="btn" href="#demo">Ver cómo respondería</a><a class="lnk" href="#contenido">Ver nuestro contenido</a></div>
+  </div>
+ </div>
+ <div class="der">
+  <div class="marca">Quito y Cumbayá</div>
+  <div class="mini">
+   <div class="hora">Martes, 21:40. La tienda ya cerró.</div>
+   <div class="b c">Hola! Tienen este conjunto en talla S?</div>
+   <div class="b a n2">¡Hola, Kami! Sí, lo tenemos en S. 🤍</div>
+   <div class="b a n3">¿Prefieres probártelo en Quito o en Cumbayá, o te lo enviamos?</div>
+   <div class="pie n4">Respondido a las 21:40</div>
+  </div>
+ </div>
+</div>
+
+<section>
+ <div class="w">
+  <div class="cab"><h2>La venta se enfría mientras el mensaje espera.</h2>
+  <p class="lead s2">Su equipo atiende la tienda, acompaña en el probador y contesta el teléfono al mismo tiempo. Es normal que un mensaje quede para después, o que salga con prisa.</p></div>
+  <div class="dos">
+   <div class="hoy"><h3>Cuando todo depende de que alguien esté libre</h3><ol>
+    <li><time>21:40</time><span>Una clienta ve un reel y pregunta por la talla.</span></li>
+    <li><time>21:55</time><span>Sigue con ganas, pero nadie ha contestado.</span></li>
+    <li><time>10:30</time><span>Le responden al día siguiente, con un mensaje corto.</span></li>
+    <li><time>10:31</time><span>Ya compró en otro lado, o ya se le pasó.</span></li></ol></div>
+   <div class="con"><h3>Con ManyChat configurado</h3><ol>
+    <li><time>21:40</time><span>Pregunta por la talla y recibe la respuesta.</span></li>
+    <li><time>21:41</time><span>Elige si va a la tienda o pide envío.</span></li>
+    <li><time>21:42</time><span>Deja su talla, su ciudad y lo que busca.</span></li>
+    <li><time>10:00</time><span>Su equipo abre el chat con todo listo para cerrar la venta.</span></li></ol></div>
+  </div>
+  <p class="nota s2">Horarios de ejemplo, para mostrar la diferencia.</p>
+ </div>
+</section>
+
+<section class="osc" id="demo">
+ <div class="w demo">
+  <div>
+   <h2>Así respondería AZZAR.</h2>
+   <p class="lead s2" style="margin-top:20px">Estos son solo algunos ejemplos. Puede responder cualquier pregunta que le enseñemos, no solo precios y tallas. Toque una situación y mire la conversación.</p>
+   <div class="ops" id="ops">
+    <button aria-pressed="true"><b>Pregunta por precio y talla</b><span>La pregunta más repetida, contestada completa desde el primer mensaje.</span></button>
+    <button aria-pressed="false"><b>Comenta en un reel</b><span>El comentario público se convierte en una conversación privada.</span></button>
+    <button aria-pressed="false"><b>Pregunta cualquier otra cosa</b><span>Cuidado de la tela, parqueadero, cambios, regalos. Lo que ustedes sepan responder, se le puede enseñar.</span></button>
+    <button aria-pressed="false"><b>Necesita un envío</b><span>Sus datos quedan anotados antes de que el equipo entre al chat.</span></button>
+    <button aria-pressed="false"><b>Quiere hablar con alguien</b><span>ManyChat le avisa por correo a su equipo y una persona sigue la conversación.</span></button>
+   </div>
+  </div>
+  <div class="tel"><header><b>AZZAR</b><small id="canal">Instagram</small></header><div class="chat" id="chat" tabindex="0" aria-label="Conversación de ejemplo"></div><footer>Ejemplo. Ustedes aprueban cada texto.</footer></div>
+ </div>
+</section>
+
+<section>
+ <div class="w">
+  <div class="cab"><h2>Lo que cambia para AZZAR</h2><p class="lead s2">Ya tienen lo más difícil: más de 32 mil personas que siguen la marca. Esto cuida el momento en que una de ellas escribe.</p></div>
+  <div class="ben">
+   <div><h3>Responden al instante</h3><p>De noche, en domingo o con la tienda llena. La clienta recibe respuesta mientras todavía está mirando la prenda.</p></div>
+   <div><h3>Siempre con el mismo trato</h3><p>Las respuestas se escriben una vez, con calma y con la voz de AZZAR. El tono deja de depender del día que esté teniendo cada persona.</p></div>
+   <div><h3>Los comentarios llegan al chat</h3><p>Quien comenta en un reel puede recibir un mensaje privado con la información de esa prenda.</p></div>
+   <div><h3>Su equipo trabaja más liviano</h3><p>Horarios, tallas, envíos, cambios y cualquier otra pregunta que se repita se contestan solos. El tiempo que ganan va para asesorar y vender.</p></div>
+   <div><h3>Ningún chat queda en el aire</h3><p>Si una clienta deja de contestar, se le puede escribir de nuevo con un recordatorio amable dentro de las 24 horas siguientes.</p></div>
+   <div><h3>Saben qué les están pidiendo</h3><p>Cada conversación puede quedar etiquetada: qué prenda, qué talla, qué ciudad. Sirve también para decidir qué producir.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="rep">
+ <div class="w">
+  <div class="cab"><h2>La asesoría sigue siendo de ustedes.</h2><p class="lead s2">En la tienda, la conversación no termina cuando la clienta encuentra una prenda. Ese trato no se automatiza. Se automatiza lo que les quita tiempo para darlo.</p></div>
+  <div class="g">
+   <div><h3>Lo contesta ManyChat</h3><ul><li>Precio, tallas y colores</li><li>Horarios y cómo llegar a cada tienda</li><li>Envíos y formas de pago</li><li>El primer saludo y los datos de la clienta</li><li>Cualquier otra pregunta que le enseñemos a responder</li></ul></div>
+   <div><h3>Lo atiende su equipo</h3><ul><li>Qué ponerse para una ocasión</li><li>Cómo combinar una pieza con otras</li><li>Ajustes a la medida y pedidos especiales</li><li>Cambios, reclamos y el cierre de la venta</li></ul></div>
+  </div>
+  <div class="aviso"><h3>Siempre se puede llegar a una persona</h3><p>La clienta no se queda hablando con un bot. Cuando necesita sí o sí atención humana, ManyChat envía un correo a las personas de la tienda que ustedes elijan. Quien esté disponible abre el chat, lee lo que ya se habló y sigue desde ahí.</p></div>
+ </div>
+</section>
+
+<section>
+ <div class="w">
+  <div class="cab"><h2>Cómo lo dejamos funcionando</h2><p class="lead s2">Nosotros hacemos la configuración completa. De ustedes necesitamos información y su visto bueno.</p></div>
+  <ol class="pas">
+   <li><h3>Leemos sus chats</h3><p>Revisamos qué les preguntan más y dónde se cortan las conversaciones.</p></li>
+   <li><h3>Escribimos las respuestas</h3><p>Con la voz de AZZAR. Nada se activa sin que ustedes lo aprueben.</p></li>
+   <li><h3>Configuramos y probamos</h3><p>Armamos los flujos, los conectamos a sus cuentas y los probamos como si fuéramos clientas.</p></li>
+   <li><h3>Ajustamos con uso real</h3><p>Vemos qué preguntas se escapan y las sumamos. También enseñamos a su equipo a tomar un chat.</p></li>
+  </ol>
+  <div class="saber">
+   <div><b>¿Dónde funciona?</b><p>Empezaríamos por Instagram. WhatsApp también se puede conectar; antes revisamos el número que usan hoy.</p></div>
+   <div><b>¿La clienta sabe que es automático?</b><p>Lo recomendamos. Un saludo honesto y la opción de hablar con una persona siempre a la vista.</p></div>
+   <div><b>¿Tiene un costo aparte?</b><p>ManyChat cobra su propia suscripción según la cantidad de contactos. Vemos juntos qué plan les corresponde.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="osc" id="contenido">
+ <div class="w">
+  <div class="cab" style="margin-bottom:0"><h2>También producimos contenido.</h2><p class="lead s2">Grabamos, editamos y diseñamos para marcas. Si más adelante quieren que AZZAR se vea en video tan bien como se ve puesta, esto es lo que hacemos.</p></div>
+  <div class="bloque"><header><h3>Coca-Cola y Schweppes</h3><p class="s2">Recetas, momentos en casa y visitas a restaurantes, con el producto siempre presente. Toque cualquier pieza para verla con sonido.</p></header><div class="cc">
+<button class="obra" data-full="videos/cc-cromos.mp4" data-t="Coca-Cola" data-s="Cromos bajo la etiqueta" aria-label="Ver video: Coca-Cola, Cromos bajo la etiqueta"><video muted loop playsinline preload="none" poster="img/cc-cromos.jpg" data-src="videos/cc-cromos-p.mp4"></video><span class="rot"><b>Cromos bajo la etiqueta</b><small>Coca-Cola · 0:36</small></span></button>
+<button class="obra" data-full="videos/cc-mocktails.mp4" data-t="Schweppes" data-s="Tres mocktails" aria-label="Ver video: Schweppes, Tres mocktails"><video muted loop playsinline preload="none" poster="img/cc-mocktails.jpg" data-src="videos/cc-mocktails-p.mp4"></video><span class="rot"><b>Tres mocktails</b><small>Schweppes · 0:41</small></span></button>
+<button class="obra" data-full="videos/cc-pausa.mp4" data-t="Schweppes" data-s="Una pausa en casa" aria-label="Ver video: Schweppes, Una pausa en casa"><video muted loop playsinline preload="none" poster="img/cc-pausa.jpg" data-src="videos/cc-pausa-p.mp4"></video><span class="rot"><b>Una pausa en casa</b><small>Schweppes · 0:29</small></span></button>
+<button class="obra" data-full="videos/cc-amigas.mp4" data-t="Schweppes" data-s="Mocktails entre dos" aria-label="Ver video: Schweppes, Mocktails entre dos"><video muted loop playsinline preload="none" poster="img/cc-amigas.jpg" data-src="videos/cc-amigas-p.mp4"></video><span class="rot"><b>Mocktails entre dos</b><small>Schweppes · 1:08</small></span></button>
+<button class="obra" data-full="videos/wl-schweppes.mp4" data-t="Schweppes" data-s="Receta con fresas" aria-label="Ver video: Schweppes, Receta con fresas"><video muted loop playsinline preload="none" poster="img/wl-schweppes.jpg" data-src="videos/wl-schweppes-p.mp4"></video><span class="rot"><b>Receta con fresas</b><small>Schweppes · 0:27</small></span></button>
+<button class="obra" data-full="videos/cc-restaurante.mp4" data-t="Schweppes" data-s="Visita a un restaurante" aria-label="Ver video: Schweppes, Visita a un restaurante"><video muted loop playsinline preload="none" poster="img/cc-restaurante.jpg" data-src="videos/cc-restaurante-p.mp4"></video><span class="rot"><b>Visita a un restaurante</b><small>Schweppes · 0:25</small></span></button>
+<button class="obra" data-full="videos/cc-mesa.mp4" data-t="Schweppes" data-s="En la mesa" aria-label="Ver video: Schweppes, En la mesa"><video muted loop playsinline preload="none" poster="img/cc-mesa.jpg" data-src="videos/cc-mesa-p.mp4"></video><span class="rot"><b>En la mesa</b><small>Schweppes · 0:25</small></span></button>
+<button class="obra" data-full="videos/cc-receta.mp4" data-t="Schweppes" data-s="Receta paso a paso" aria-label="Ver video: Schweppes, Receta paso a paso"><video muted loop playsinline preload="none" poster="img/cc-receta.jpg" data-src="videos/cc-receta-p.mp4"></video><span class="rot"><b>Receta paso a paso</b><small>Schweppes · 0:22</small></span></button>
+  </div></div>
+  <div class="bloque"><header><h3>San Patricio</h3><p class="s2">Proyecto inmobiliario en Quito. Es el estilo que más imaginamos para AZZAR: luz cuidada, ritmo tranquilo y detalle.</p></header><div class="sp">
+<article><button class="obra" data-full="videos/sp-skypark.mp4" data-t="San Patricio" data-s="Recorrido de interiores" aria-label="Ver video: San Patricio, Recorrido de interiores"><video muted loop playsinline preload="none" poster="img/sp-skypark.jpg" data-src="videos/sp-skypark-p.mp4"></video><span class="rot"><b>Recorrido de interiores</b><small>San Patricio · 0:50</small></span></button><p>Hecho con IA. La cámara recorre el espacio y se detiene en los materiales.</p><p class="az"><b>En AZZAR</b>Un recorrido por la tienda, de la vitrina al probador, con la colección puesta.</p></article>
+<article><button class="obra" data-full="videos/sp-oficinas.mp4" data-t="San Patricio" data-s="Espacios con gente" aria-label="Ver video: San Patricio, Espacios con gente"><video muted loop playsinline preload="none" poster="img/sp-oficinas.jpg" data-src="videos/sp-oficinas-p.mp4"></video><span class="rot"><b>Espacios con gente</b><small>San Patricio · 0:32</small></span></button><p>Hecho con IA. El lugar vacío se llena de vida.</p><p class="az"><b>En AZZAR</b>La misma prenda en la oficina, en un almuerzo y en una cena.</p></article>
+<article><button class="obra" data-full="videos/sp-asesora.mp4" data-t="San Patricio" data-s="Una voz a cámara" aria-label="Ver video: San Patricio, Una voz a cámara"><video muted loop playsinline preload="none" poster="img/sp-asesora.jpg" data-src="videos/sp-asesora-p.mp4"></video><span class="rot"><b>Una voz a cámara</b><small>San Patricio · 0:58</small></span></button><p>Grabado. Una persona explica el proyecto y el texto en pantalla la acompaña.</p><p class="az"><b>En AZZAR</b>Lucía contando cómo nace una prenda en el taller.</p></article>
+  </div></div>
+ </div>
+</section>
+
+<section>
+ <div class="w web">
+  <div><h2>Su página ya cuenta bien la historia.</h2><p class="lead s2" style="margin-top:24px">El taller junto a la tienda, las 12 artesanas, los diez años. Lo que todavía no se puede hacer en azzaroficial.com es ver la colección. También desarrollamos páginas web, y ese sería el siguiente paso.</p></div>
+  <ul>
+   <li><h3>Un catálogo de la colección</h3><p>Cada prenda con sus fotos, tallas, colores y precio.</p></li>
+   <li><h3>Un botón que lleva al chat</h3><p>La clienta toca la prenda y la conversación empieza sabiendo cuál le gustó.</p></li>
+   <li><h3>Compra en línea, si la quieren</h3><p>Se puede sumar cuando tenga sentido, sin rehacer lo anterior.</p></li>
+  </ul>
+ </div>
+</section>
+
+<section class="fin"><div class="g">
+ <div class="u"><h2>Empecemos por los mensajes.</h2><p class="lead" style="margin-top:20px">Es lo más rápido de notar y lo que hoy, a veces, les cuesta una venta.</p><a class="btn" href="https://wa.me/593984712418?text=Hola%20Splash%20Labs%2C%20somos%20AZZAR.%20Queremos%20empezar%20con%20ManyChat.">Escribir a Splash Labs</a></div>
+ <div><h3>Para arrancar necesitamos</h3><ol><li>Las diez preguntas que más les hacen</li><li>Horarios, direcciones y política de envíos y cambios</li><li>Quién de su equipo toma los chats, en qué horario y a qué correo le llega el aviso</li><li>Acceso para conectar su cuenta de Instagram</li></ol></div>
+</div></section>
+</main>
+<div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Video"><button>Cerrar</button><div><video controls playsinline></video><p></p></div></div>
+<script>
+(function(){
+var quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// c = clienta, a = respuesta automática, h = persona del equipo, e = evento, o = opciones (la marcada es la que toca)
+var G=[
+['Instagram',[['c','Hola, precio del conjunto negro? 😍'],['a','¡Hola, Kami! Qué lindo que te gustó. Es de la colección Holiday, cuesta $00 y lo tenemos en S, M y L.'],['a','¿Qué te gustaría hacer?'],['o',['Probármelo','Que me lo envíen','Ver cómo combinarlo'],0],['a','¡Te esperamos! ¿En qué tienda te queda mejor?'],['o',['Quito','Cumbayá'],1],['a','Perfecto. Te paso la ubicación y el horario, y le aviso al equipo para que tenga lista tu talla. ¿Cuál usas?'],['c','S 🤍']]],
+['Instagram',[['e','Kami comentó en su reel: «Lo necesito, info porfa»'],['a','¡Hola, Kami! Vimos tu comentario. ¿Te cuento de este look?'],['o',['Sí, cuéntame'],0],['a','Son dos piezas y se venden por separado: el top y la falda. Las dos se pueden volver a usar con otras prendas.'],['o',['Tallas y precio','Ver en tienda','Enviar a casa'],0],['a','Top $00, falda $00. Hay S y M en las dos. ¿Te separo alguna?'],['c','La falda en M!']]],
+['Instagram',[['c','Hola! La falda de lino se puede lavar en casa?'],['a','¡Hola, Kami! Sí. Lávala a mano con agua fría y sécala a la sombra, así el lino se mantiene lindo.'],['c','Genial. Y si es para regalo y no le queda?'],['a','Se puede cambiar por otra talla dentro de 00 días, con la etiqueta puesta. ¿Quieres que la preparemos para regalo?'],['c','Sii. Tienen parqueadero en Cumbayá?'],['a','Sí, hay parqueadero para clientas. ¿Te paso la ubicación?'],['o',['Sí, por favor','Hablar con una persona'],0]]],
+['WhatsApp',[['c','Hola, hacen envíos a Cuenca?'],['a','¡Hola! Sí, enviamos a todo el país. A Cuenca el envío cuesta $00 y tarda 00 días.'],['a','¿Ya sabes qué prenda quieres?'],['o',['Sí, ya elegí','Quiero ver opciones'],0],['c','El vestido café en talla M'],['a','¡Buenísima elección! Dime tu nombre y tu dirección, y alguien del equipo te confirma el pedido y el pago.'],['e','El equipo recibe el chat con prenda, talla y ciudad']]],
+['Instagram',[['c','Tengo una boda en la playa y no sé qué ponerme 😩'],['a','¡Qué emoción! Para eso es mejor que te asesore una persona del equipo. Cuéntame: ¿qué día es la boda y qué talla usas?'],['c','El 24 de enero, soy M'],['a','Listo, ya le paso tus datos. Te escribe hoy mismo en horario de tienda.'],['e','Le llega un correo al equipo: «Una clienta necesita atención»'],['e','Entra una asesora de AZZAR'],['h','¡Hola! Soy Dani, de la tienda de Cumbayá. Para playa pensaría en un lino con caída. ¿Te mando tres opciones?'],['c','Siii por favor']]]
+];
+var chat=document.getElementById('chat'),canal=document.getElementById('canal'),bt=[].slice.call(document.querySelectorAll('#ops button')),turno=0;
+function nodo(m){var d=document.createElement('div');
+ if(m[0]=='e'){d.className='ev';d.textContent=m[1]}
+ else if(m[0]=='o'){d.className='ops2';m[1].forEach(function(t,i){var s=document.createElement('i');s.textContent=t;if(i==m[2])s.dataset.x=1;d.appendChild(s)})}
+ else{d.className='b '+m[0];d.textContent=m[1]}return d}
+function esp(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function baja(){chat.scrollTop=chat.scrollHeight}
+function marca(n){var x=n.querySelector('[data-x]');if(x)x.className='x'}
+async function ver(k){var yo=++turno,g=G[k];canal.textContent=g[0];chat.innerHTML='';
+ bt.forEach(function(b,i){b.setAttribute('aria-pressed',i==k)});
+ for(var i=0;i<g[1].length;i++){var m=g[1][i],n=nodo(m);
+  if(quieto){chat.appendChild(n);marca(n);continue}
+  if(m[0]=='a'||m[0]=='h'){var p=nodo([m[0],'•••']);p.classList.add('esc');chat.appendChild(p);baja();await esp(750);if(yo!=turno)return;p.remove()}
+  chat.appendChild(n);baja();
+  if(m[0]=='o'){await esp(1000);if(yo!=turno)return;marca(n)}
+  await esp(m[0]=='o'?500:1000);if(yo!=turno)return}
+ if(quieto)chat.scrollTop=0}
+bt.forEach(function(b,i){b.addEventListener('click',function(){ver(i);if(innerWidth<=860)document.querySelector('.tel').scrollIntoView({behavior:quieto?'auto':'smooth',block:'center'})})});
+var o1=new IntersectionObserver(function(e){if(e[0].isIntersecting){o1.disconnect();if(!turno)ver(0)}},{threshold:.35});o1.observe(chat);
+if(!quieto){var o2=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;var p=v.play();if(p)p.catch(function(){})}else v.pause()})},{rootMargin:'100px'});
+document.querySelectorAll('.obra video').forEach(function(v){o2.observe(v)})}
+var vis=document.getElementById('visor'),vv=vis.querySelector('video'),de;
+function cerrar(){if(!vis.classList.contains('si'))return;vv.pause();vv.removeAttribute('src');vv.load();vis.classList.remove('si');document.body.style.overflow='';de.focus()}
+document.querySelectorAll('.obra').forEach(function(b){b.addEventListener('click',function(){de=b;vv.src=b.dataset.full;vis.querySelector('p').textContent=b.dataset.t+' · '+b.dataset.s;vis.classList.add('si');document.body.style.overflow='hidden';var p=vv.play();if(p)p.catch(function(){});vis.querySelector('button').focus()})});
+vis.querySelector('button').onclick=cerrar;vis.addEventListener('click',function(e){if(e.target==vis)cerrar()});addEventListener('keydown',function(e){if(e.key=='Escape')cerrar()});
+})();
+</script>
+</body>
+</html>
